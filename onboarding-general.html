@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4LEW9896BN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-4LEW9896BN');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F1923">
+<meta name="description" content="Cuestionario para armar tu página web — IURE">
+<title>Cuestionario para tu página web — IURE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#0F1923; --oro:#B8946A; --oro-dark:#9C7A52; --oro-tint:#EFE4D3;
+    --crema:#F5F2EC; --crema-soft:rgba(245,242,236,0.6); --crema-line:rgba(245,242,236,0.14);
+    --ink:#181410; --ink-soft:#6B6357; --line:#DCD5C4; --line-soft:#E9E3D5;
+    --ok:#3E6B4F; --warn:#9C5A2E; --warn-tint:#F5E4D3; --radius:3px;
+    --font-title:'Barlow Condensed',sans-serif;
+    --font-body:'Barlow',-apple-system,sans-serif;
+    --font-label:'DM Mono',monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  html{-webkit-text-size-adjust:100%;}
+  body{background:var(--noche);color:var(--crema);font-family:var(--font-body);font-weight:300;font-size:15.5px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  h1,h2,h3{font-family:var(--font-title);font-weight:700;letter-spacing:0.005em;margin:0;}
+  .app{max-width:1040px;margin:0 auto;padding:28px 20px 80px;}
+  @media(max-width:820px){.app{padding:20px 16px 96px;}}
+  @media(max-width:480px){.app{padding:16px 14px 100px;}}
+
+  .masthead{border-bottom:2px solid var(--oro);padding-bottom:18px;margin-bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+  .masthead .eyebrow{font-family:var(--font-label);font-size:11px;color:var(--oro);font-weight:500;letter-spacing:0.04em;text-transform:uppercase;}
+  .masthead h1{font-size:34px;margin-top:6px;}
+  .masthead p{color:var(--crema-soft);font-size:13.5px;margin:8px 0 0;max-width:520px;}
+  .masthead-right{text-align:right;font-size:12.5px;color:var(--crema-soft);}
+  .masthead-right strong{color:var(--crema);font-family:var(--font-title);font-size:18px;display:block;font-weight:700;}
+  @media(max-width:600px){
+    .masthead{flex-direction:column;align-items:flex-start;padding-bottom:16px;margin-bottom:22px;}
+    .masthead h1{font-size:26px;line-height:1.15;}
+    .masthead p{font-size:13px;}
+    .masthead-right{text-align:left;}
+  }
+
+  .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;}
+  .rail{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;}
+  .rail-step{display:flex;gap:10px;align-items:flex-start;padding:9px 0 9px 12px;cursor:pointer;border-left:2px solid transparent;}
+  .rail-step .num{font-family:var(--font-label);font-size:12px;color:var(--crema-soft);min-width:20px;padding-top:1px;}
+  .rail-step .label{font-size:13.5px;color:var(--crema-soft);line-height:1.3;}
+  .rail-step .badge{font-family:var(--font-label);font-size:10px;color:var(--crema-soft);opacity:0.6;margin-top:2px;display:block;}
+  .rail-step.active{border-left-color:var(--oro);}
+  .rail-step.active .label{color:var(--crema);font-weight:500;}
+  .rail-step.active .num{color:var(--oro);}
+  .rail-step.done .num::after{content:"✓";margin-left:2px;color:var(--oro);}
+  .rail-step.complete .badge{color:var(--oro);opacity:0.9;}
+  .mobile-progress{display:none;margin-bottom:20px;}
+  .mobile-progress .track{height:3px;background:var(--crema-line);border-radius:2px;overflow:hidden;}
+  .mobile-progress .fill{height:100%;background:var(--oro);}
+  .mobile-progress .txt{font-family:var(--font-label);font-size:11.5px;color:var(--crema-soft);margin-top:8px;}
+  @media(max-width:820px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .rail{display:none;}
+    .mobile-progress{display:block;}
+  }
+
+  .card{color:var(--ink);background:var(--crema);border:1px solid var(--line);border-radius:var(--radius);padding:32px 34px;}
+  @media(max-width:600px){.card{padding:20px 16px;}}
+  .step-head{margin-bottom:26px;border-bottom:1px solid var(--line-soft);padding-bottom:18px;}
+  .kicker-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+  .kicker{font-family:var(--font-label);font-size:11px;color:var(--oro-dark);font-weight:500;letter-spacing:0.04em;text-transform:uppercase;}
+  .step-progress{font-family:var(--font-label);font-size:11px;color:var(--ink-soft);}
+  .step-progress.complete{color:var(--ok);}
+  .step-head h2{font-size:27px;margin-top:6px;}
+  .step-head .desc{color:var(--ink-soft);font-size:13.5px;margin-top:8px;max-width:640px;}
+
+  .field{margin-bottom:26px;}
+  .field:last-child{margin-bottom:0;}
+  .field-label{font-weight:500;font-size:14.5px;margin-bottom:4px;display:block;}
+  .field-label .qn{font-family:var(--font-label);color:var(--oro-dark);margin-right:6px;font-size:12.5px;}
+  .field-label .opt-tag{font-family:var(--font-label);font-size:10.5px;color:var(--ink-soft);font-weight:400;margin-left:6px;}
+  .field-hint{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;}
+  input[type=text],textarea{width:100%;font-family:var(--font-body);font-weight:400;font-size:14.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;resize:vertical;}
+  textarea{min-height:78px;}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--oro);box-shadow:0 0 0 3px var(--oro-tint);}
+  @media(max-width:600px){input[type=text],textarea{font-size:16px;padding:11px 13px;}}
+
+  .opt-grid{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{font-family:var(--font-body);color:var(--ink);text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:8px 13px;font-size:13.5px;font-weight:400;cursor:pointer;display:flex;align-items:center;gap:7px;transition:border-color .12s,background .12s;min-height:40px;}
+  .opt:hover{border-color:var(--oro);}
+  .opt:focus-visible,.btn:focus-visible{outline:2px solid var(--oro-dark);outline-offset:2px;}
+  .opt .mark{width:14px;height:14px;border:1.5px solid var(--ink-soft);flex:none;display:flex;align-items:center;justify-content:center;border-radius:2px;}
+  .opt.radio .mark{border-radius:50%;}
+  .opt.selected{border-color:var(--oro);background:var(--oro-tint);}
+  .opt.selected .mark{border-color:var(--oro);background:var(--oro);}
+  .opt.radio.selected .mark::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;}
+  .opt.check.selected .mark::after{content:"✓";font-size:10px;color:#fff;line-height:1;}
+  .opt.limit{opacity:0.4;cursor:not-allowed;}
+  .other-input{margin-top:8px;max-width:340px;}
+  @media(max-width:480px){
+    .opt-grid{flex-direction:column;}
+    .opt{width:100%;min-height:46px;font-size:14.5px;padding:10px 14px;}
+    .opt .mark{width:17px;height:17px;}
+    .other-input{max-width:100%;}
+  }
+
+  .step-warn{display:none;background:var(--warn-tint);border:1px solid rgba(156,90,46,0.25);border-radius:var(--radius);padding:10px 14px;margin-top:18px;font-size:13px;color:var(--warn);}
+  .step-warn.show{display:block;}
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;}
+  .btn{font-family:var(--font-body);font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:var(--radius);border:1px solid var(--oro);background:var(--oro);color:var(--noche);cursor:pointer;transition:opacity .12s;min-height:44px;}
+  .btn:hover{opacity:0.85;}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn.ghost:hover{border-color:var(--noche);opacity:1;}
+  .btn:disabled{opacity:0.3;cursor:not-allowed;}
+  .btn.warn{background:var(--warn);border-color:var(--warn);color:#fff;}
+  .step-counter{font-family:var(--font-label);font-size:11.5px;color:var(--ink-soft);}
+  @media(max-width:600px){
+    .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin-top:0;background:var(--crema);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;}
+    .nav .step-counter{display:none;}
+    .nav .btn{flex:1;}
+    .nav .btn.ghost{flex:0 0 auto;padding:11px 16px;}
+  }
+
+  .summary-block{margin-bottom:22px;}
+  .summary-block h3{font-size:17px;color:var(--oro-dark);margin-bottom:8px;border-bottom:1px solid var(--line-soft);padding-bottom:6px;}
+  .summary-row{font-size:13.5px;margin-bottom:6px;display:flex;gap:6px;}
+  .summary-row .q{font-family:var(--font-label);font-size:12px;color:var(--ink-soft);width:230px;flex:none;padding-top:1px;}
+  .summary-row .a{white-space:pre-wrap;min-width:0;overflow-wrap:anywhere;}
+  .summary-row .a.empty{color:#8A8678;font-style:italic;}
+  @media(max-width:600px){
+    .summary-row{flex-direction:column;gap:2px;margin-bottom:14px;}
+    .summary-row .q{width:auto;}
+  }
+  .send-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px;}
+  .send-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  @media(max-width:600px){
+    .send-panel{padding:16px;}
+    .send-actions{flex-direction:column;}
+    .send-actions .btn{width:100%;}
+  }
+  .toast{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:var(--radius);display:none;}
+  .toast.show{display:block;}
+  .toast.ok{background:#E7F0EA;color:var(--ok);border:1px solid #C6DBCC;}
+  .toast.err{background:#F5E4D3;color:var(--warn);border:1px solid #E4C6A6;}
+  ::selection{background:var(--oro-tint);color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Cuestionario inicial</div>
+      <h1>Tu página web</h1>
+      <p>Con tus respuestas armamos la estructura, los textos y el diseño de tu web. El formulario se ajusta según cómo trabajás. Lo que no sepas, dejalo vacío.</p>
+    </div>
+    <div class="masthead-right"><strong>IURE</strong>Diseño web</div>
+  </header>
+  <div class="mobile-progress">
+    <div class="track"><div class="fill" id="mobileFill" style="width:0%"></div></div>
+    <div class="txt" id="mobileTxt"></div>
+  </div>
+  <div class="layout">
+    <nav class="rail" id="rail"></nav>
+    <main class="card" id="card"></main>
+  </div>
+</div>
+
+<script>
+/* Mismo Apps Script que onboarding.html */
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzXwXgFAfK1CmN1D_2bJ5VR0OMRzQ-ElaW-GTVzTzej8F22BW7NjL9i8SXa369UzmV9/exec';
+
+const answers = {};
+function get(id, fallback){ return answers[id] !== undefined ? answers[id] : fallback; }
+function set(id, val){ answers[id] = val; }
+function trabaja(...opciones){ return opciones.some(o => get('modalidad', []).includes(o)); }
+
+/* Tipos: text, textarea, radio, checkbox (max opcional). Máximo 6 preguntas por paso. */
+const sections = [
+  {
+    label:'Tu negocio',
+    title:'Contanos de tu negocio',
+    desc:'Los datos básicos para empezar.',
+    fields:[
+      {id:'nombre', type:'text', label:'Nombre y apellido'},
+      {id:'negocio', type:'text', label:'Nombre del negocio o marca', hint:'Si trabajás con tu nombre, poné tu nombre.'},
+      {id:'rubro', type:'text', label:'¿Cuál es tu rubro o actividad?', hint:'Ej: psicóloga, arquitecto, peluquería, cabañas, venta de indumentaria.'},
+      {id:'modalidad', type:'checkbox', label:'¿Cómo trabajás?', hint:'Marcá todo lo que aplique.', other:true, options:['Ofrezco servicios','Vendo productos','Atiendo en un local, consultorio u oficina','Trabajo con turnos o reservas','Voy a domicilio','Atiendo online','Otro']},
+      {id:'zona', type:'text', label:'¿En qué ciudad o zona trabajás?'},
+      {id:'whatsapp', type:'text', label:'WhatsApp de contacto para la web'}
+    ]
+  },
+  {
+    label:'Presencia actual',
+    title:'Contacto y presencia digital',
+    desc:'Lo que ya tengas en internet, para enlazarlo o aprovecharlo.',
+    fields:[
+      {id:'mail', type:'text', label:'Email', optional:true},
+      {id:'redes', type:'text', label:'Instagram u otras redes', optional:true, hint:'Usuario o enlace.'},
+      {id:'webActual', type:'text', label:'Página web actual', optional:true, hint:'El enlace, si ya tenés una.'},
+      {id:'maps', type:'radio', label:'¿Tu negocio aparece en Google Maps?', options:['Sí','No','No sé']}
+    ]
+  },
+  {
+    label:'Qué ofrecés',
+    title:'Qué ofrecés',
+    desc:'Es la base del contenido de la web.',
+    fields:[
+      {id:'oferta', type:'textarea', label:'¿Qué servicios o productos ofrecés?', hint:'Hacé una lista. Si podés, sumá una línea explicando cada uno.'},
+      {id:'destacar', type:'textarea', label:'¿Cuáles querés destacar?', hint:'Hasta 3: los que más te conviene vender.'},
+      {id:'precios', type:'radio', label:'¿Querés mostrar precios?', options:['Sí','Solo algunos','No, que consulten','No sé']},
+      {id:'pagos', type:'text', label:'¿Qué formas de pago aceptás?', optional:true}
+    ]
+  },
+  {
+    label:'Productos',
+    title:'Tus productos',
+    desc:'Este paso aparece porque marcaste que vendés productos.',
+    showIf:()=>trabaja('Vendo productos'),
+    fields:[
+      {id:'cantProductos', type:'radio', label:'¿Cuántos productos querés mostrar?', options:['Hasta 10','Entre 10 y 50','Más de 50','No sé']},
+      {id:'formaVenta', type:'radio', label:'¿Cómo querés vender desde la web?', options:['Mostrar los productos y que consulten por WhatsApp','Carrito y pago online','Ya tengo tienda online y quiero enlazarla','No sé']},
+      {id:'envios', type:'text', label:'¿Hacés envíos? ¿A dónde?', optional:true},
+      {id:'fotosProductos', type:'radio', label:'¿Tenés fotos de los productos?', options:['Sí, de todos','De algunos','No']}
+    ]
+  },
+  {
+    label:'Atención y turnos',
+    title:'Atención, horarios y turnos',
+    desc:'Este paso aparece porque atendés en un lugar o trabajás con turnos o reservas.',
+    showIf:()=>trabaja('Atiendo en un local, consultorio u oficina','Trabajo con turnos o reservas'),
+    fields:[
+      {id:'direccion', type:'text', label:'Dirección', optional:true, hint:'Solo si querés que aparezca en la web.'},
+      {id:'horarios', type:'text', label:'Días y horarios de atención'},
+      {id:'turnos', type:'radio', label:'¿Cómo te piden hoy un turno o una reserva?', other:true, options:['Por WhatsApp','Por teléfono','Por Instagram','Con un sistema online','No doy turnos','Otro']},
+      {id:'sistemaTurnos', type:'text', label:'Si usás un sistema de turnos o reservas, ¿cuál?', optional:true, hint:'Pasanos el enlace si lo tenés.'}
+    ]
+  },
+  {
+    label:'Objetivos y clientes',
+    title:'Objetivos y tipo de cliente',
+    desc:'Para saber qué querés lograr y a quién le hablamos.',
+    fields:[
+      {id:'objetivo', type:'checkbox', max:2, label:'¿Qué querés conseguir con la web?', hint:'Elegí hasta 2.', other:true, options:['Más consultas','Más ventas','Más turnos o reservas','Verme más profesional','Que me encuentren en Google','Mostrar mis trabajos','Otro']},
+      {id:'clientes', type:'checkbox', label:'¿A quién le vendés o atendés?', hint:'Podés elegir más de uno.', other:true, options:['Particulares','Familias','Empresas / PyMEs','Otros profesionales','Turistas','Organismos públicos','Otro']},
+      {id:'clienteIdeal', type:'textarea', label:'¿Cómo es tu cliente ideal?', optional:true, hint:'Edad, zona, qué necesita, qué le importa al elegir.'},
+      {id:'noClientes', type:'text', label:'¿Qué consultas o clientes NO querés recibir?', optional:true},
+      {id:'fuente', type:'radio', label:'¿Por dónde te llegan hoy la mayoría de los clientes?', optional:true, other:true, options:['Recomendaciones','Instagram','Facebook','Google','Página web','Publicidad','Pasan por el local','Otro']}
+    ]
+  },
+  {
+    label:'Diferencial',
+    title:'Qué te diferencia',
+    desc:'Lo que hace que te elijan a vos.',
+    fields:[
+      {id:'porque', type:'textarea', label:'¿Por qué te eligen a vos y no a otro que ofrece lo mismo?', hint:'Pensá en lo que te dicen tus clientes.'},
+      {id:'fortalezas', type:'checkbox', max:4, label:'¿Qué querés que perciban al conocerte?', hint:'Elegí hasta 4.', other:true, options:['Experiencia','Especialización','Calidad','Cercanía','Rapidez','Confianza','Atención personalizada','Buen precio','Creatividad','Claridad','Otro']},
+      {id:'trayectoria', type:'textarea', label:'Trayectoria y formación', optional:true, hint:'Años en el rubro, estudios, matrícula, habilitaciones, premios.'},
+      {id:'noTransmitir', type:'text', label:'¿Qué NO querés transmitir?', optional:true, hint:'Ej: frío, improvisado, demasiado formal, caro.'},
+      {id:'frase', type:'text', label:'Una frase que diga qué hacés y para quién', optional:true}
+    ]
+  },
+  {
+    label:'Preguntas de tus clientes',
+    title:'Lo que preguntan tus clientes',
+    desc:'Con esto armamos los textos y las preguntas frecuentes.',
+    fields:[
+      {id:'faq', type:'textarea', label:'¿Qué es lo que más te preguntan?', hint:'Si podés, 5 preguntas con su respuesta.', optional:true},
+      {id:'problemas', type:'textarea', label:'¿Qué problema o necesidad tienen cuando te buscan?', optional:true},
+      {id:'dudas', type:'textarea', label:'¿Qué los hace dudar antes de contratarte o comprarte?', optional:true},
+      {id:'antes', type:'textarea', label:'¿Qué deberían saber antes de escribirte?', optional:true, hint:'Ej: cómo es el proceso, plazos, seña, qué tienen que traer.'}
+    ]
+  },
+  {
+    label:'Contenido de la web',
+    title:'Contenido de la web',
+    desc:'Qué tiene que tener y qué querés que haga la persona que entra.',
+    fields:[
+      {id:'secciones', type:'checkbox', label:'¿Qué secciones te gustaría incluir?', other:true, options:['Sobre mí / Nosotros','Servicios','Productos','Trabajos realizados','Cómo trabajo','Opiniones de clientes','Preguntas frecuentes','Ubicación y horarios','Contacto','Otra']},
+      {id:'accion', type:'radio', label:'¿Qué querés que haga la persona que entra?', other:true, options:['Escribirme por WhatsApp','Completar un formulario','Pedir un turno o reserva','Comprar','Llamarme','Visitar el local','Otra']},
+      {id:'opiniones', type:'radio', label:'¿Tenés opiniones de clientes para mostrar?', options:['Sí, en Google','Sí, en mensajes o redes','No todavía']},
+      {id:'siOSi', type:'textarea', label:'¿Hay algo que tenga que estar sí o sí?', optional:true}
+    ]
+  },
+  {
+    label:'Estilo y referencias',
+    title:'Estilo y referencias',
+    desc:'Cómo querés que se vea.',
+    fields:[
+      {id:'identidad', type:'checkbox', label:'¿Qué tenés de tu marca?', options:['Logo','Colores definidos','Tipografías','Manual de marca','Nada todavía']},
+      {id:'estilo', type:'checkbox', max:3, label:'¿Qué estilo va con vos?', hint:'Elegí hasta 3.', options:['Moderno','Elegante','Sobrio','Cálido','Alegre','Minimalista','Artesanal','Premium','Juvenil']},
+      {id:'colores', type:'text', label:'Colores que te gustan o que no querés', optional:true},
+      {id:'referencias', type:'textarea', label:'Webs que te gusten', optional:true, hint:'Hasta 3 enlaces, de tu rubro o de otro. Contanos qué te gusta de cada una.'},
+      {id:'noWeb', type:'textarea', label:'¿Qué NO querés en tu web?', optional:true}
+    ]
+  },
+  {
+    label:'Dominio y material',
+    title:'Dominio y material',
+    desc:'Este formulario no adjunta archivos: el material nos lo mandás después por WhatsApp.',
+    fields:[
+      {id:'dominio', type:'radio', label:'¿Tenés dominio?', hint:'Es la dirección de tu web. Ej: tunegocio.com.ar', options:['Sí','No','No sé']},
+      {id:'dominioNombre', type:'text', label:'¿Cuál es, o cuál te gustaría?', optional:true},
+      {id:'material', type:'checkbox', label:'¿Qué material nos vas a mandar?', options:['Logo','Fotos mías o del equipo','Fotos del lugar','Fotos de trabajos o productos','Videos','Textos ya escritos','Nada por ahora']},
+      {id:'materialNotas', type:'textarea', label:'Aclaraciones sobre el material', optional:true, hint:'Ej: "el logo lo tiene mi diseñador anterior".'}
+    ]
+  },
+  {
+    label:'Últimos detalles',
+    title:'Últimos detalles',
+    desc:'Ya casi terminás.',
+    fields:[
+      {id:'fecha', type:'text', label:'¿Necesitás la web para alguna fecha?', optional:true},
+      {id:'restricciones', type:'textarea', label:'¿Tu actividad tiene alguna regla sobre qué se puede publicar?', optional:true, hint:'Ej: normas del colegio profesional, habilitaciones, datos que tienen que figurar.'},
+      {id:'extra', type:'textarea', label:'¿Algo más que debamos saber?', optional:true}
+    ]
+  },
+  {
+    label:'Revisar y enviar',
+    title:'Revisá y enviá tus respuestas',
+    desc:'Si querés corregir algo, volvé al paso que corresponda.',
+    isSummary:true
+  }
+];
+
+/* ---------- Estado y progreso ---------- */
+let current = 0;
+let pendingConfirm = false;
+
+function esOtro(o){ return o === 'Otro' || o === 'Otra'; }
+function visibles(){ return sections.filter(s => !s.showIf || s.showIf()); }
+function indice(){ return visibles().indexOf(sections[current]); }
+function isAnswered(f){
+  const v = get(f.id);
+  return Array.isArray(v) ? v.length > 0 : !!(v && v.trim());
+}
+function progreso(sec){
+  const req = (sec.fields || []).filter(f => !f.optional);
+  return {hechas:req.filter(isAnswered).length, total:req.length};
+}
+function textoProgreso(p){
+  return p.hechas === p.total ? 'Sección completa ✓' : `${p.hechas} de ${p.total} respondidas`;
+}
+function textoFaltan(n){
+  return n === 1 ? 'Queda 1 pregunta sin responder en esta sección.' : `Quedan ${n} preguntas sin responder en esta sección.`;
+}
+function goTo(i){
+  const destino = visibles()[i];
+  if(!destino) return;
+  current = sections.indexOf(destino);
+  pendingConfirm = false;
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ---------- Render ---------- */
+function esc(s){ return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function renderRail(){
+  const rail = document.getElementById('rail');
+  const vis = visibles(), cur = indice();
+  rail.innerHTML = vis.map((s,i)=>{
+    const p = progreso(s);
+    const completa = p.total > 0 && p.hechas === p.total;
+    return `<div class="rail-step ${i===cur?'active':''} ${i<cur?'done':''} ${completa?'complete':''}" data-idx="${i}">
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div><div class="label">${s.label}</div>${p.total ? `<span class="badge">${p.hechas}/${p.total}</span>` : ''}</div>
+    </div>`;
+  }).join('');
+  rail.querySelectorAll('.rail-step').forEach(el => el.addEventListener('click', ()=>goTo(Number(el.dataset.idx))));
+  document.getElementById('mobileFill').style.width = Math.round(cur/(vis.length-1)*100)+'%';
+  document.getElementById('mobileTxt').textContent = `Paso ${cur+1} de ${vis.length} — ${vis[cur].label}`;
+}
+
+/* Actualiza contadores sin re-renderizar los campos, para no perder el foco al escribir */
+function updateProgressUI(){
+  renderRail();
+  const p = progreso(sections[current]);
+  const el = document.getElementById('stepProgress');
+  if(el){
+    el.textContent = textoProgreso(p);
+    el.classList.toggle('complete', p.hechas === p.total);
+  }
+  if(pendingConfirm){
+    const faltan = p.total - p.hechas;
+    const warn = document.getElementById('stepWarn');
+    if(faltan > 0){ warn.textContent = textoFaltan(faltan); return; }
+    pendingConfirm = false;
+    warn.classList.remove('show');
+    const next = document.getElementById('nextBtn');
+    next.textContent = 'Siguiente →';
+    next.classList.remove('warn');
+  }
+}
+
+function fieldHTML(f, n){
+  const tag = f.max ? `hasta ${f.max}` : (f.optional ? 'opcional' : '');
+  const v = get(f.id, '');
+  let inner;
+  if(f.type === 'text'){
+    inner = `<input type="text" id="f_${f.id}" data-id="${f.id}" value="${esc(v)}" placeholder="Escribí tu respuesta">`;
+  } else if(f.type === 'textarea'){
+    inner = `<textarea id="f_${f.id}" data-id="${f.id}" placeholder="Escribí tu respuesta">${esc(v)}</textarea>`;
+  } else {
+    const radio = f.type === 'radio';
+    const sel = radio ? [v] : (v || []);
+    const lleno = f.max && sel.length >= f.max;
+    inner = `<div class="opt-grid" role="${radio?'radiogroup':'group'}" aria-label="${esc(f.label)}">` + f.options.map(o=>{
+      const on = sel.includes(o);
+      return `<button type="button" role="${radio?'radio':'checkbox'}" aria-checked="${on}" class="opt ${radio?'radio':'check'} ${on?'selected':''} ${lleno && !on?'limit':''}" data-id="${f.id}" data-val="${esc(o)}"><span class="mark"></span><span>${o}</span></button>`;
+    }).join('') + `</div>`;
+    if(f.other && sel.some(esOtro)){
+      inner += `<div class="other-input"><input type="text" data-id="${f.id}__otro" aria-label="Especificá" value="${esc(get(f.id+'__otro',''))}" placeholder="Especificá..."></div>`;
+    }
+  }
+  const esTexto = f.type === 'text' || f.type === 'textarea';
+  return `<div class="field">
+    <label class="field-label" ${esTexto?`for="f_${f.id}"`:''}><span class="qn">${n}.</span>${f.label}${tag?`<span class="opt-tag">${tag}</span>`:''}</label>
+    ${f.hint?`<div class="field-hint">${f.hint}</div>`:''}
+    ${inner}
+  </div>`;
+}
+
+function render(){
+  renderRail();
+  const s = sections[current], card = document.getElementById('card');
+  const cur = indice(), total = visibles().length;
+  const p = progreso(s);
+  const faltan = p.total - p.hechas;
+  if(faltan === 0) pendingConfirm = false;
+
+  card.innerHTML = `
+    <div class="step-head">
+      <div class="kicker-row">
+        <div class="kicker">Paso ${cur+1} de ${total}</div>
+        ${p.total?`<div class="step-progress ${faltan===0?'complete':''}" id="stepProgress">${textoProgreso(p)}</div>`:''}
+      </div>
+      <h2>${s.title}</h2>
+      <div class="desc">${s.desc}</div>
+    </div>
+    ${s.isSummary ? summaryHTML() : s.fields.map((f,i)=>fieldHTML(f,i+1)).join('')}
+    <div class="step-warn ${pendingConfirm?'show':''}" id="stepWarn">${pendingConfirm?textoFaltan(faltan):''}</div>
+    <div class="nav">
+      <button type="button" class="btn ghost" id="prevBtn" ${cur===0?'disabled':''}>← Anterior</button>
+      <span class="step-counter">Paso ${cur+1} de ${total}</span>
+      ${s.isSummary?'':`<button type="button" class="btn ${pendingConfirm?'warn':''}" id="nextBtn">${pendingConfirm?'Continuar igual →':'Siguiente →'}</button>`}
+    </div>`;
+
+  document.getElementById('prevBtn').addEventListener('click', ()=>goTo(cur-1));
+  if(s.isSummary){ bindSummary(); return; }
+
+  document.getElementById('nextBtn').addEventListener('click', ()=>{
+    const q = progreso(s), quedan = q.total - q.hechas;
+    if(quedan > 0 && !pendingConfirm){ pendingConfirm = true; render(); return; }
+    goTo(indice()+1);
+  });
+  card.querySelectorAll('input[type=text], textarea').forEach(el => el.addEventListener('input', ()=>{
+    set(el.dataset.id, el.value);
+    updateProgressUI();
+  }));
+  card.querySelectorAll('.opt').forEach(el => el.addEventListener('click', ()=>elegir(s.fields.find(f=>f.id===el.dataset.id), el.dataset.val)));
+}
+
+function elegir(f, valor){
+  if(f.type === 'radio'){
+    set(f.id, valor);
+  } else {
+    const arr = get(f.id, []);
+    if(arr.includes(valor)) set(f.id, arr.filter(x=>x!==valor));
+    else if(f.max && arr.length >= f.max) return;
+    else set(f.id, [...arr, valor]);
+  }
+  render();
+  const btn = [...document.querySelectorAll('.opt')].find(b=>b.dataset.id===f.id && b.dataset.val===valor);
+  if(btn) btn.focus({preventScroll:true});
+}
+
+/* ---------- Resumen y envío ---------- */
+function respuesta(f){
+  if(!isAnswered(f)) return null;
+  const otro = get(f.id+'__otro','').trim();
+  return [].concat(get(f.id)).map(x => esOtro(x) && otro ? `${x}: ${otro}` : x).join(', ');
+}
+
+function summaryHTML(){
+  return visibles().filter(s=>!s.isSummary).map(s=>`<div class="summary-block"><h3>${s.label}</h3>${
+    s.fields.map(f=>{
+      const a = respuesta(f);
+      return `<div class="summary-row"><div class="q">${f.label}</div><div class="a ${a?'':'empty'}">${a?esc(a):'Sin responder'}</div></div>`;
+    }).join('')
+  }</div>`).join('') + `
+    <div class="send-panel">
+      <div class="send-actions">
+        <button type="button" class="btn" id="sendBtn">Enviar respuestas</button>
+        <button type="button" class="btn ghost" id="copyBtn">Copiar respuestas</button>
+        <button type="button" class="btn ghost" id="downloadBtn">Descargar .txt</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>`;
+}
+
+function buildPlainText(){
+  let out = `CUESTIONARIO WEB — ${get('negocio','') || '(sin nombre)'}\nContacto: ${get('nombre','')}\nRubro: ${get('rubro','')}\n\n${'='.repeat(50)}\n`;
+  visibles().filter(s=>!s.isSummary).forEach(s=>{
+    out += `\n${s.label.toUpperCase()}\n${'-'.repeat(s.label.length)}\n`;
+    s.fields.forEach(f=>{ out += `\n${f.label}\n${respuesta(f) || '(sin responder)'}\n`; });
+  });
+  return out;
+}
+
+function bindSummary(){
+  document.getElementById('copyBtn').addEventListener('click', ()=>copyText(buildPlainText()));
+
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    const url = URL.createObjectURL(new Blob([buildPlainText()], {type:'text/plain;charset=utf-8'}));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cuestionario-web-${(get('negocio','') || 'cliente').trim().replace(/\s+/g,'-').toLowerCase()}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('sendBtn').addEventListener('click', ()=>{
+    const btn = document.getElementById('sendBtn');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    /* Mismos nombres de campo que onboarding.html, para no tocar el Apps Script */
+    fetch(APPS_SCRIPT_URL, {
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({
+        tipo:'onboarding',
+        estudio:get('negocio','') || get('nombre','') || 'cliente',
+        profesional:get('nombre',''),
+        mail:get('mail',''),
+        servicios:'Página Web' + (get('rubro','') ? ` — ${get('rubro')}` : ''),
+        detalle:buildPlainText()
+      })
+    }).then(()=>showToast('Respuestas enviadas ✓ ¡Gracias!','ok'))
+      .catch(()=>showToast('No se pudo enviar. Copiá las respuestas y mandalas por WhatsApp.','err'))
+      .finally(()=>{ btn.disabled = false; btn.textContent = 'Enviar respuestas'; });
+  });
+}
+
+function copyText(text){
+  const ok = ()=>showToast('Respuestas copiadas ✓','ok');
+  const fallback = ()=>{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    const copiado = document.execCommand('copy');
+    ta.remove();
+    copiado ? ok() : showToast('No se pudo copiar. Usá "Descargar .txt".','err');
+  };
+  if(navigator.clipboard) navigator.clipboard.writeText(text).then(ok).catch(fallback);
+  else fallback();
+}
+function showToast(msg, tipo){
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.textContent = msg;
+  t.className = 'toast show ' + tipo;
+}
+
+render();
+</script>
+</body>
+</html>
